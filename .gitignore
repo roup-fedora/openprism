@@ -1,0 +1,35 @@
+# LSP junk
+.clangd/
+.cache/
+
+# Build directories
+cmake-build-*/
+build/
+out/
+
+# Editor configs
+.idea/
+cmake-build-*/.idea/
+.vs/
+.vscode/
+.helix/
+.zed/
+
+# Compiled binaries / objects
+*.o
+*.obj
+*.exe
+*.a
+*.lib
+*.dll
+
+# CMake cache
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# OS junk
+Thumbs.db
+.DS_Store
