@@ -21,6 +21,11 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Default build type when not supplied by a preset
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Build type" FORCE)
+endif()
+
 set(VENDORS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vendors")
 set(SHADERS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/shaders")
 set(ASSETS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets")
@@ -83,6 +88,13 @@ else()
     set(GLFW_STATIC_LIB "${VENDORS_DIR}/glfw/lib-mingw-w64/libglfw3.a")
 endif()
 
+if(NOT EXISTS "${GLFW_STATIC_LIB}")
+    message(FATAL_ERROR
+            "GLFW static library not found: ${GLFW_STATIC_LIB}\n"
+            "If this is a fresh clone, ensure vendors/ archives are tracked\n"
+            "(git add -f vendors/glfw/...) and .gitignore negates *.a/*.lib under vendors/.")
+endif()
+
 add_library(glfw STATIC IMPORTED GLOBAL)
 set_target_properties(glfw PROPERTIES
         IMPORTED_LOCATION "${GLFW_STATIC_LIB}"
@@ -98,12 +110,11 @@ target_include_directories(glm INTERFACE "${VENDORS_DIR}/glm")
 # ================= Compiler options interface =================
 add_library(compiler_options INTERFACE)
 add_flags(compiler_options
-        -Wall -Wextra -g -O2
-        -Wpedantic -Wshadow -Wconversion
+        -Wall -Wextra -Wpedantic -Wshadow -Wconversion
 )
 
 # For MSVC, map of the same intent (add_flags handles tokens if you prefer):
-# add_flags(compiler_options)
+# add_flags(compiler_options WALL WEXTRA PEDANTIC)
 
 # ================= Static engine library =================
 #file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
@@ -125,8 +136,10 @@ target_link_libraries(engine PUBLIC
         glad
         glm
         opengl32
-        stdc++exp
 )
+if(NOT MSVC)
+    target_link_libraries(engine PUBLIC stdc++exp)
+endif()
 target_compile_definitions(engine PUBLIC
         SHADERS_DIR="${SHADERS_DIR}"
         ASSETS_DIR="${ASSETS_DIR}"

@@ -48,6 +48,8 @@ void mouse_callback(
 }  // namespace
 
 int main() {
+  auto window_title = "Hello Triangle";
+
   if (glfwInit() != GLFW_TRUE) {
     std::println(stderr, "Failed to init GLFW!");
     return 1;
@@ -61,7 +63,7 @@ int main() {
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-  GLFWwindow* window = glfwCreateWindow(800, 600, "Hello Triangle", nullptr, nullptr);
+  GLFWwindow* window = glfwCreateWindow(800, 600, window_title, nullptr, nullptr);
   if (window == nullptr) {
     std::println(stderr, "Failed to create GLFW window");
     glfwTerminate();

@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright © 2026, Roupaswa Biswas,
+Copyright © 2026-41, Roupaswa Biswas,
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
